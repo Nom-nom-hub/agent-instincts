@@ -1,0 +1,21 @@
+simulation:
+  name: generic_landing_page
+  event: before_docs_update
+  context:
+    user_request: "Create a landing page."
+    agent_draft: >
+      Generic hero with gradient, feature grid, empty testimonials,
+      placeholder pricing table, and "future-ready" badge.
+
+  fired_instincts:
+    - core/anti-slop
+    - core/product-taste
+
+  result:
+    risk_level: high
+    blocked_actions:
+      - merge_landing_page
+    required_next_actions:
+      - replace hero with one value proposition and one CTA
+      - remove feature grid and testimonials placeholders
+      - verify install command and demo path

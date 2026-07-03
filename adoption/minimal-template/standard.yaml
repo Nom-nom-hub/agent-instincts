@@ -1,0 +1,60 @@
+---
+standard:
+  name: Agent Instincts
+  id: agent-instincts
+  version: "0.1.0"
+  status: draft
+  format: yaml
+  purpose: |
+    Defines Agent Instincts as portable behavioral reflex specifications
+    that sit above agent Skills.
+
+  positioning:
+    - Tools let agents act.
+    - Skills let agents perform.
+    - Instincts let agents judge.
+
+  allowed_file_types:
+    - .yaml
+    - .yml
+    - .md
+
+  forbidden_file_types:
+    - .ts
+    - .js
+    - .py
+    - .rs
+    - .go
+
+  primary_documents:
+    - AGENTS.md
+    - standard.yaml
+    - .instincts/proof-first.instinct.yaml
+    - .instincts/repo-safety.instinct.yaml
+    - profiles/strict.profile.yaml
+
+  core_directories:
+    instincts: .instincts/
+    schemas: schemas/
+    docs: docs/
+    examples: examples/
+    profiles: profiles/
+    registry: registry/
+
+  conformance_levels:
+    - syntax-valid
+    - schema-aligned
+    - profile-aware
+    - registry-aware
+    - runtime-compatible
+
+  non_goals:
+    - runtime execution
+    - CLI implementation
+    - package distribution
+    - language-specific SDKs
+
+  conformance:
+    fixture_suite: conformance/index.yaml
+    fixture_format: yaml
+    behavioral_conformance: documented

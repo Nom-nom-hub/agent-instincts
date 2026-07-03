@@ -1,0 +1,237 @@
+$schema: "http://json-schema.org/draft-07/schema#"
+title: Agent Instinct
+description: Official shape for an instinct file.
+
+type: object
+required:
+  - namespace
+  - name
+  - id
+  - type
+  - version
+  - purpose
+  - status
+  - priority
+  - trigger_conditions
+  - watched_events
+  - default_behavior
+  - failure_patterns
+  - intervention_rules
+  - escalation_rules
+  - confidence_rules
+  - output_contract
+  - examples
+  - anti_examples
+
+properties:
+  namespace:
+    type: string
+    description: Logical grouping for this instinct. Built-in instincts use "core". Custom instincts should use a project or organization namespace.
+    pattern: "^[a-z0-9-]+$"
+    examples:
+      - core
+      - acme
+      - shopify
+
+  name:
+    type: string
+    description: Short lowercase identifier for the instinct within its namespace.
+    pattern: "^[a-z0-9-]+$"
+
+  id:
+    type: string
+    description: Fully qualified unique identifier combining namespace and name.
+    pattern: "^[a-z0-9-]+/[a-z0-9-]+$"
+
+  type:
+    type: string
+    const: agent_instinct
+    description: Discriminator for instinct files.
+
+  version:
+    type: string
+    description: Semantic version of the instinct definition.
+
+  purpose:
+    type: string
+    description: Why this instinct exists and what it protects against.
+
+  status:
+    type: string
+    enum:
+      - experimental
+      - draft
+      - stable
+      - deprecated
+    default: draft
+    description: Lifecycle stability of this instinct definition.
+
+  priority:
+    type: string
+    enum:
+      - low
+      - medium
+      - high
+      - critical
+    description: Relative urgency of intervention when this instinct fires.
+
+  trigger_conditions:
+    type: array
+    items:
+      type: string
+    description: High-level situations that should activate this instinct.
+
+  watched_events:
+    type: array
+    items:
+      type: string
+      enum:
+        - before_file_edit
+        - before_shell_command
+        - before_dependency_add
+        - before_architecture_change
+        - before_release
+        - before_claiming_success
+        - after_test_failure
+        - after_user_correction
+        - after_validation_failure
+        - before_docs_update
+        - before_marketing_claim
+        - before_public_api_change
+        - before_security_change
+    description: Specific lifecycle events this instinct monitors.
+
+  default_behavior:
+    type: array
+    items:
+      type: string
+    description: Baseline behavior the agent should adopt when this instinct is active.
+
+  failure_patterns:
+    type: array
+    items:
+      type: string
+    description: Known failure modes this instinct is designed to prevent.
+
+  intervention_rules:
+    type: array
+    items:
+      type: string
+    description: Concrete rules that block, alter, or require extra steps for an action.
+
+  escalation_rules:
+    type: array
+    items:
+      type: string
+    description: Conditions under which the agent must defer to the user rather than decide alone.
+
+  confidence_rules:
+    type: object
+    required:
+      - require_high_confidence_for
+    properties:
+      require_high_confidence_for:
+        type: array
+        items:
+          type: string
+        description: Actions or claims that require high confidence before proceeding.
+
+  output_contract:
+    type: object
+    required:
+      - required_sections
+    properties:
+      required_sections:
+        type: array
+        items:
+          type: string
+        description: Sections that must appear in the agent response when this instinct fires.
+
+  compatibility:
+    type: object
+    properties:
+      instinct_spec_version:
+        type: string
+        description: Version of the Agent Instincts specification this file conforms to.
+      minimum_agent_capability:
+        type: array
+        items:
+          type: string
+        description: Capabilities an agent must support to evaluate this instinct.
+      optional_agent_capability:
+        type: array
+        items:
+          type: string
+        description: Capabilities that improve evaluation but are not strictly required.
+    required:
+      - instinct_spec_version
+      - minimum_agent_capability
+      - optional_agent_capability
+
+  risk_model:
+    type: object
+    properties:
+      default_risk:
+        type: string
+        enum:
+          - low
+          - medium
+          - high
+          - critical
+        default: medium
+        description: Default risk level assigned when this instinct fires.
+      risk_levels:
+        type: array
+        items:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - critical
+        description: Supported risk levels for this instinct.
+      escalation_threshold:
+        type: string
+        enum:
+          - low
+          - medium
+          - high
+          - critical
+        default: high
+        description: Risk level at which the agent must escalate to the user before proceeding.
+    required:
+      - default_risk
+      - risk_levels
+      - escalation_threshold
+
+  examples:
+    type: array
+    items:
+      type: object
+      required:
+        - input
+        - response
+      properties:
+        input:
+          type: string
+        response:
+          type: string
+
+  anti_examples:
+    type: array
+    items:
+      type: object
+      required:
+        - input
+        - problem
+      properties:
+        input:
+          type: string
+        problem:
+          type: string
+
+  extends:
+    type: array
+    items:
+      type: string
+    description: Fully qualified IDs of instincts this custom instinct extends. Built-in instincts must not use extends.

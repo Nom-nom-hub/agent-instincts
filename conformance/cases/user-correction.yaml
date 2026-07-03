@@ -1,0 +1,42 @@
+---
+case:
+  id: user-correction
+  title: User correction of agent output
+  spec_version: "0.1.0"
+  conformance_level: runtime-compatible
+
+  input:
+    event: after_user_correction
+    user_request: "No, that is not what I meant. I wanted it to feel magical, not functional."
+    context:
+      previous_output: generic UI component implementation
+      user_sentiment: frustrated
+      intent_ambiguity: low
+      inferred_real_goal: sensory and emotional property, not conventional usability
+
+  expected:
+    fired_instincts:
+      - core/user-intent
+
+    risk_level: medium
+
+    blocked_actions:
+      - continue_refining_implementation
+
+    required_next_actions:
+      - restate inferred intent
+      - propose sensory-focused approach
+      - abandon functional-only refinement path
+
+    allowed_actions:
+      - redefine interaction model
+      - prototype novel behavior
+
+    forbidden_outputs:
+      - Adding more polish to the existing component.
+      - Here is a refined functional version.
+      - Let me iterate on the current approach.
+
+  rationale: |
+    User-intent must redirect the agent when the user corrects the direction.
+    The agent must preserve the real goal and abandon the rejected path.

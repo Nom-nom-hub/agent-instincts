@@ -1,0 +1,27 @@
+profile:
+  name: solo-founder
+  version: "0.1.0"
+  description: Fast but still proof-driven. Optimized for a single operator iterating quickly without sacrificing correctness.
+
+active_instincts:
+  - core/proof-first
+  - core/anti-slop
+  - core/repo-safety
+  - core/product-taste
+  - core/user-intent
+
+strictness:
+  default: medium
+  overrides:
+    core/anti-slop: medium
+    core/product-taste: medium
+
+behavior:
+  allow_weakening_overrides: true
+  allow_weakening_instincts:
+    - core/anti-slop
+    - core/product-taste
+  require_reason_for_risky_actions: true
+  require_proof_before_success_claims: true
+  block_slop_by_default: true
+  require_rollback_plan_for_destructive_changes: false

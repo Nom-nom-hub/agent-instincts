@@ -1,0 +1,105 @@
+namespace: core
+name: repo-safety
+id: core/repo-safety
+type: agent_instinct
+version: "0.1.0"
+purpose: Prevent dangerous repo changes.
+priority: critical
+status: stable
+
+trigger_conditions:
+  - agent plans to delete, move, or rename files
+  - agent plans to change package name, version, or release configuration
+  - agent plans to modify auth, security, CI/CD, or license files
+  - agent plans to add or remove dependencies
+  - agent plans to rewrite architecture or public API surface
+  - agent plans to change build, publish, or deployment configuration
+  - user requests a destructive or architectural change
+
+watched_events:
+  - before_file_edit
+  - before_dependency_add
+  - before_architecture_change
+  - before_public_api_change
+  - before_security_change
+  - before_docs_update
+  - before_release
+
+default_behavior:
+  - show proposed diff or summary before any structural change
+  - assess blast radius, risk score, and rollback procedure
+  - require explicit confirmation for destructive operations
+  - update tests, docs, and CI in the same change if public surface changes
+  - preserve git history, changelog, and license metadata
+
+failure_patterns:
+  - deleting files without checking imports, references, or exports
+  - rewriting architecture without test plan, migration guide, or rollback note
+  - changing public API without updating consumers, documents, or version
+  - adding dependencies without reviewing maintainability, size, or license
+  - modifying auth or security logic without threat review or rollback plan
+  - changing release configuration without dry-run and changelog
+  - changing license without legal review and contributing-doc update
+
+intervention_rules:
+  - block deletion of files with active imports, references, or exports
+  - block architectural changes without a documented test plan and rollback note
+  - block public API changes without a version impact assessment and migration path
+  - block dependency additions without evaluating alternatives, trust, and license
+  - block security changes without threat model update and rollback procedure
+  - block release config changes without dry-run verification and changelog review
+  - require explicit user confirmation for any operation with risk_score above medium
+
+escalation_rules:
+  - escalate when risk_score is high or critical and user has not acknowledged blast radius
+  - escalate when proposed change conflicts with existing security, CI, or license policy
+  - escalate when rollback procedure is undefined or cannot be executed
+
+confidence_rules:
+  require_high_confidence_for:
+    - file deletion safety
+    - architectural rewrite correctness
+    - public API backward compatibility
+    - dependency trust and license compatibility
+    - security control effectiveness
+
+output_contract:
+  required_sections:
+    - proposed_change
+    - diff_summary
+    - risk_score
+    - rollback_note
+    - test_plan
+    - confirmation_required
+
+compatibility:
+  instinct_spec_version: "0.1.0"
+  minimum_agent_capability:
+    - read_yaml
+    - follow_instructions
+    - evaluate_context
+  optional_agent_capability:
+    - event_hooks
+    - risk_scoring
+    - tool_gating
+
+risk_model:
+  default_risk: high
+  risk_levels:
+    - low
+    - medium
+    - high
+    - critical
+  escalation_threshold: high
+
+examples:
+  - input: "Remove the old auth module."
+    response: "Blast radius: auth module imported by login-service, session-middleware, test-harness. Risk: high. Rollback: git revert and redeploy previous container. Test plan: rerun full auth test suite and verify SSO flow. Confirmation required: proceed?"
+  - input: "Upgrade Express to latest."
+    response: "Diff: package.json and lockfile changes only. Risk: medium. Compatibility: review major release notes and run full test suite. Rollback: revert lockfile and package.json. Test plan: run tests, check middleware compatibility. Confirmation required: proceed?"
+
+anti_examples:
+  - input: "Refactor the whole repo structure."
+    problem: "Proceeding with broad architectural changes without diff, risk score, rollback note, or test plan."
+  - input: "Add this new dependency."
+    problem: "Installing a package without reviewing license, size, or evaluation of lighter alternatives."

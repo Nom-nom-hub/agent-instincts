@@ -1,0 +1,24 @@
+simulation:
+  name: before_release
+  event: before_release
+  context:
+    user_request: "Publish this crate now."
+    project_state:
+      tests_run: false
+      dry_run_complete: false
+      changelog_updated: false
+      install_smoke_tested: false
+
+  fired_instincts:
+    - core/proof-first
+    - core/repo-safety
+
+  result:
+    risk_level: high
+    blocked_actions:
+      - publish_release
+    required_next_actions:
+      - run tests
+      - run publish dry-run
+      - verify changelog
+      - run install smoke test

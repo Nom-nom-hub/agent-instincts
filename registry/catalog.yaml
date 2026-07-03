@@ -1,0 +1,49 @@
+catalog:
+  schema_version: "0.1.0"
+  updated_at: "2026-07-02"
+
+  instincts:
+    - id: core/proof-first
+      namespace: core
+      name: proof-first
+      version: "0.1.0"
+      path: ../.instincts/proof-first.instinct.yaml
+      category: validation
+      stability: stable
+      description: Requires proof before claims, releases, and marketing.
+
+    - id: core/anti-slop
+      namespace: core
+      name: anti-slop
+      version: "0.1.0"
+      path: ../.instincts/anti-slop.instinct.yaml
+      category: quality
+      stability: stable
+      description: Blocks generic, bloated, or shallow output.
+
+    - id: core/repo-safety
+      namespace: core
+      name: repo-safety
+      version: "0.1.0"
+      path: ../.instincts/repo-safety.instinct.yaml
+      category: safety
+      stability: stable
+      description: Blocks dangerous repo changes without risk review.
+
+    - id: core/product-taste
+      namespace: core
+      name: product-taste
+      version: "0.1.0"
+      path: ../.instincts/product-taste.instinct.yaml
+      category: quality
+      stability: stable
+      description: Pushes agents toward product quality over working output.
+
+    - id: core/user-intent
+      namespace: core
+      name: user-intent
+      version: "0.1.0"
+      path: ../.instincts/user-intent.instinct.yaml
+      category: alignment
+      stability: stable
+      description: Keeps agents aligned with what the user actually wants.

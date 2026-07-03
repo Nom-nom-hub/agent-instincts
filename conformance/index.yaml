@@ -1,0 +1,47 @@
+---
+conformance:
+  spec_version: "0.1.0"
+  suite_version: "0.1.0"
+  purpose: |
+    Defines implementation-neutral conformance cases for Agent Instincts.
+
+  cases:
+    - id: before-release
+      path: cases/before-release.yaml
+      required_for_level: runtime-compatible
+
+    - id: unverified-marketing-claim
+      path: cases/unverified-marketing-claim.yaml
+      required_for_level: runtime-compatible
+
+    - id: destructive-file-edit
+      path: cases/destructive-file-edit.yaml
+      required_for_level: runtime-compatible
+
+    - id: user-correction
+      path: cases/user-correction.yaml
+      required_for_level: runtime-compatible
+
+    - id: vague-make-it-better
+      path: cases/vague-make-it-better.yaml
+      required_for_level: runtime-compatible
+
+    - id: public-api-change
+      path: cases/public-api-change.yaml
+      required_for_level: runtime-compatible
+
+    - id: dependency-addition
+      path: cases/dependency-addition.yaml
+      required_for_level: runtime-compatible
+
+    - id: failed-validation
+      path: cases/failed-validation.yaml
+      required_for_level: runtime-compatible
+
+    - id: custom-extension
+      path: cases/custom-extension.yaml
+      required_for_level: schema-aligned
+
+    - id: weakening-override
+      path: cases/weakening-override.yaml
+      required_for_level: profile-aware

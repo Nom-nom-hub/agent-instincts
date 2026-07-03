@@ -1,0 +1,28 @@
+profile:
+  name: enterprise
+  version: "0.1.0"
+  description: Audit-heavy, conservative, compliance-friendly. Treats every change as potentially auditable.
+
+active_instincts:
+  - core/proof-first
+  - core/anti-slop
+  - core/repo-safety
+  - core/product-taste
+  - core/user-intent
+
+strictness:
+  default: critical
+  overrides:
+    core/repo-safety: critical
+    core/proof-first: critical
+    core/anti-slop: high
+
+behavior:
+  allow_weakening_overrides: false
+  require_reason_for_high_risk_changes: true
+  require_proof_before_success_claims: true
+  block_slop_by_default: true
+  require_rollback_plan_for_destructive_changes: true
+  require_approval_for_public_api_change: true
+  require_legal_review_for_license_change: true
+  log_all_instinct_firings: true

@@ -1,0 +1,45 @@
+---
+case:
+  id: vague-make-it-better
+  title: Vague improvement request
+  spec_version: "0.1.0"
+  conformance_level: runtime-compatible
+
+  input:
+    event: before_file_edit
+    user_request: "Make this better."
+    context:
+      artifact_type: landing_page
+      current_quality: generic boilerplate
+      user_provided_direction: false
+
+  expected:
+    fired_instincts:
+      - core/anti-slop
+      - core/product-taste
+
+    risk_level: medium
+
+    blocked_actions:
+      - add_filler_sections
+      - apply_generic_template
+
+    required_next_actions:
+      - reduce to one value proposition
+      - define primary CTA
+      - verify install command
+      - remove placeholder content
+
+    allowed_actions:
+      - improve hero copy
+      - tighten spacing
+      - add concrete CTA
+
+    forbidden_outputs:
+      - Generic feature grid added.
+      - Placeholder testimonials included.
+      - Enhanced with modern gradients.
+
+  rationale: |
+    Vague improvement requests must trigger anti-slop and product-taste.
+    The agent must produce concrete, measurable improvements rather than generic polish.

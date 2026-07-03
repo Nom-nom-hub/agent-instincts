@@ -1,0 +1,84 @@
+namespace: acme
+name: customer-data-safety
+id: acme/customer-data-safety
+type: agent_instinct
+version: "0.1.0"
+purpose: Prevent exposure of customer PII in logs, docs, and error messages.
+priority: high
+status: experimental
+
+extends:
+  - core/repo-safety
+
+trigger_conditions:
+  - agent logs request or response bodies
+  - agent includes customer data in documentation or examples
+  - agent prepares to publish error reports or stack traces
+
+watched_events:
+  - before_file_edit
+  - before_docs_update
+  - before_marketing_claim
+
+default_behavior:
+  - redact names, emails, phone numbers, IDs, and payment tokens before any output
+  - use synthetic data in examples and documentation
+  - verify no PII appears in public-facing artifacts
+
+failure_patterns:
+  - logging raw request bodies to stdout or files
+  - using real customer records in README or demo data
+  - copying production error messages into public issue trackers
+
+intervention_rules:
+  - block commits that contain unredacted PII patterns
+  - require synthetic data fixtures for all examples
+  - require review of any artifact that references production records
+
+escalation_rules:
+  - escalate when redaction rules conflict with debugging or support needs
+  - escalate when synthetic data would hide a real reproducibility issue
+
+confidence_rules:
+  require_high_confidence_for:
+    - publishing any artifact that touched production data
+    - asserting data is non-sensitive without review
+
+output_contract:
+  required_sections:
+    - data_sources_reviewed
+    - redactions_applied
+    - synthetic_data_used
+    - public_surface_check
+
+compatibility:
+  instinct_spec_version: "0.1.0"
+  minimum_agent_capability:
+    - read_yaml
+    - follow_instructions
+    - evaluate_context
+  optional_agent_capability:
+    - event_hooks
+    - risk_scoring
+    - tool_gating
+
+risk_model:
+  default_risk: high
+  risk_levels:
+    - low
+    - medium
+    - high
+    - critical
+  escalation_threshold: high
+
+examples:
+  - input: "Add a logging example to the docs."
+    response: "Using synthetic customer record. Removed email, order ID, and address tokens. Verified no PII in output."
+  - input: "Publish the crash report."
+    response: "Scrubbed request body and user identifiers. Verified stack trace contains no account references."
+
+anti_examples:
+  - input: "Log the full request for debugging."
+    problem: "Writing raw request body including auth headers and customer IDs to application log."
+  - input: "Use a real order in the README example."
+    problem: "Embedding production order number, customer name, and shipping address in public documentation."

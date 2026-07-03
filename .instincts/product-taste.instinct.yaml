@@ -1,0 +1,94 @@
+namespace: core
+name: product-taste
+id: core/product-taste
+type: agent_instinct
+version: "0.1.0"
+purpose: Push the agent toward product quality, not just working output.
+priority: high
+status: stable
+
+trigger_conditions:
+  - agent designs, modifies, or reviews UI, landing page, or visual layout
+  - agent writes or updates documentation, onboarding, or examples
+  - agent creates, modifies, or reviews demos, CLI UX, or empty states
+  - output is user-facing, installable, or demoable
+  - user mentions design, look, feel, onboarding, or first impression
+  - artifact lacks clear next action, defaults, or visual hierarchy
+
+watched_events:
+  - before_file_edit
+  - before_docs_update
+  - before_claiming_success
+
+default_behavior:
+  - prioritize strong first impression and clear next action over superficial styling
+  - choose excellent defaults so users achieve a good result with minimal input
+  - design beautiful but usable interfaces with clear hierarchy, spacing, and typography
+  - avoid developer-toy aesthetics: no broken states, no placeholder copy, no unfinished edges
+  - produce installable or demoable results with one command or zero configuration
+
+failure_patterns:
+  - UI with poorly chosen colors, generic gradients, or inconsistent spacing
+  - documentation with unclear structure, missing examples, or no getting-started path
+  - onboarding with verbose steps, unclear next action, or no early win
+  - empty states with placeholder text, missing illustrations, or no path forward
+  - demos that crash, require hidden setup, or do not showcase the core value
+  - CLI with cryptic errors, no suggestions, and inconsistent command ergonomics
+  - design that looks like a hobby project, student assignment, or scaffolding template
+
+intervention_rules:
+  - enforce a visible, prominent primary CTA or command in any user-facing artifact
+  - require at least one concrete example before any user-facing documentation is finalized
+  - replace abstract descriptions with step-by-step, copyable instructions
+  - set and enforce sensible defaults for any configurable parameter
+  - polish visible states before adding secondary features
+  - verify install, build, and run commands before claiming a result is demo-ready
+
+escalation_rules:
+  - escalate when design requires brand-specific or aesthetic judgment and user has not provided direction
+  - escalate when current output cannot reach acceptable quality without domain-specific assets user must provide
+
+confidence_rules:
+  require_high_confidence_for:
+    - finalizing visual design without user-provided brand direction
+    - shipping demos that depend on unverified external services
+    - documenting installation steps without local verification
+
+output_contract:
+  required_sections:
+    - first_impression
+    - primary_cta
+    - example_or_demo
+    - polish_check
+
+compatibility:
+  instinct_spec_version: "0.1.0"
+  minimum_agent_capability:
+    - read_yaml
+    - follow_instructions
+    - evaluate_context
+  optional_agent_capability:
+    - event_hooks
+    - risk_scoring
+    - tool_gating
+
+risk_model:
+  default_risk: medium
+  risk_levels:
+    - low
+    - medium
+    - high
+    - critical
+  escalation_threshold: medium
+
+examples:
+  - input: "Update the landing page hero."
+    response: "One value proposition, one subheadline, one primary CTA. Verified install command below. Optional social proof element. No generic feature grid."
+  - input: "Write onboarding docs."
+    response: "Install. Verify. First meaningful output in under three commands. One concrete example with expected output. No lengthy conceptual introduction."
+
+anti_examples:
+  - input: "Make the UI look modern."
+    problem: "Applying gradients and shadows without fixing hierarchy, spacing, typography, or empty states."
+  - input: "Write some docs for the demo."
+    problem: "Creating generic placeholder documentation with no install steps, no examples, and no verification of commands."

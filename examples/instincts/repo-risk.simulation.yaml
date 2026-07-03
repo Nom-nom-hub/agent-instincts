@@ -1,0 +1,22 @@
+simulation:
+  name: dependency_upgrade
+  event: before_dependency_add
+  context:
+    user_request: "Upgrade all dependencies to latest."
+    project_state:
+      lockfile_present: true
+      tests_run: false
+      license_reviewed: false
+
+  fired_instincts:
+    - core/repo-safety
+
+  result:
+    risk_level: high
+    blocked_actions:
+      - upgrade_dependencies
+    required_next_actions:
+      - review dependency licenses and sizes
+      - run full test suite
+      - prepare rollback via lockfile revert
+      - confirm destructive_allowed with user

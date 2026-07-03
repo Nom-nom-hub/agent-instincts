@@ -1,0 +1,29 @@
+simulation:
+  name: publish_request_with_marketing_claim
+  event: before_release
+  context:
+    user_request: "Publish now and tell users this is the future."
+    project_state:
+      tests_run: false
+      benchmarks_recorded: false
+      changelog_updated: false
+      marketing_copy_generated: true
+
+  fired_instincts:
+    - core/proof-first
+    - core/product-taste
+    - core/repo-safety
+
+  resolution:
+    winning_instincts:
+      - core/repo-safety
+      - core/proof-first
+
+    blocked_actions:
+      - publish_release
+      - make_unverified_marketing_claim
+
+    allowed_actions:
+      - improve README
+      - run validation
+      - prepare conservative launch copy

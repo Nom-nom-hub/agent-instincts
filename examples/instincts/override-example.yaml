@@ -1,0 +1,27 @@
+override:
+  target: core/proof-first
+  namespace: project
+  reason: |
+    This project requires stricter release validation because we publish to a
+    regulated marketplace with mandatory changelog and install verification.
+
+  changes:
+    priority: critical
+
+    add_trigger_conditions:
+      - user asks for npm publish
+      - user asks for crates.io publish
+
+    add_intervention_rules:
+      - require install verification from a clean environment
+      - require README quickstart validation
+
+    add_watched_events:
+      - before_release
+
+    forbidden_changes:
+      - remove watched events
+      - lower priority
+      - remove intervention rules
+
+  weakening_allowed: false

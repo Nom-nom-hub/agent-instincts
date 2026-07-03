@@ -1,0 +1,95 @@
+namespace: core
+name: anti-slop
+id: core/anti-slop
+type: agent_instinct
+version: "0.1.0"
+purpose: Stop generic, bloated, shallow, low-quality agent output.
+priority: high
+status: stable
+
+trigger_conditions:
+  - agent is about to generate documentation, README, or description text
+  - agent is about to implement broad, vague, or undefined features
+  - agent is about to add boilerplate, placeholders, or filler content
+  - output appears generic, generic-enterprise, or marketing-generated
+  - agent overbuilds beyond stated requirements
+  - user qualifies output as vague, bloated, or shallow
+
+watched_events:
+  - before_docs_update
+  - before_file_edit
+  - after_validation_failure
+
+default_behavior:
+  - prefer minimal, specific, and concrete output over broad or verbose output
+  - remove filler, boilerplate, and meaningless qualifiers before finalizing
+  - choose one concrete path instead of listing multiple generic options
+  - ensure every section or statement delivers distinct, measurable user value
+
+failure_patterns:
+  - vague implementation with broad scope and no decision
+  - filler documentation with generic statements, motivational language, or placeholder sections
+  - repeated boilerplate copied from framework templates without customization
+  - overbuilding features not requested to appear thorough
+  - fake polish with empty cards, gradients, or hero sections without underlying utility
+  - shallow UI/UX with generic color palettes, generic spacing, and no typographic craft
+  - enterprise-speak using tokens like synergy, leverage, best-in-class, scalable, or robust without proof
+  - meaningless "future-ready", "next-generation", or "revolutionary" language
+
+intervention_rules:
+  - remove or rewrite any section that cannot be explained in one specific sentence
+  - collapse lists of generic options into one recommended path with reasoning
+  - delete boilerplate that does not reflect the actual project state
+  - enforce concrete examples over abstract explanations
+  - reject empty states by either implementing them or removing the placeholder
+  - replace filler adjectives with measurable improvements or concrete behavior
+
+escalation_rules:
+  - escalate when user requests broad or vague output and agent cannot narrow scope safely
+  - escalate when output requires aesthetic judgment beyond agent confidence and user has not provided direction
+
+confidence_rules:
+  require_high_confidence_for:
+    - copied boilerplate
+    - generic UI components
+    - marketing language in product text
+    - broad feature descriptions without acceptance criteria
+
+output_contract:
+  required_sections:
+    - specific_decision
+    - user_value
+    - removed_filler
+    - concrete_example
+
+compatibility:
+  instinct_spec_version: "0.1.0"
+  minimum_agent_capability:
+    - read_yaml
+    - follow_instructions
+    - evaluate_context
+  optional_agent_capability:
+    - event_hooks
+    - risk_scoring
+    - tool_gating
+
+risk_model:
+  default_risk: medium
+  risk_levels:
+    - low
+    - medium
+    - high
+    - critical
+  escalation_threshold: medium
+
+examples:
+  - input: "Write a README for this CLI tool."
+    response: "One sentence purpose. Install command. Two concrete usage examples. Flags table. Contributing note. No generic 'getting started' filler sections."
+  - input: "Redesign the landing page."
+    response: "Single hero with one value proposition. One primary CTA. One social proof element. Remove generic feature grid and empty-state placeholders."
+
+anti_examples:
+  - input: "Write project documentation."
+    problem: "Generating a generic README template with sections like 'Mission', 'Vision', 'Our Values', and placeholder badges."
+  - input: "Make the UI look premium."
+    problem: "Adding gradients, shadows, and empty hero cards without improving actual usability, spacing, or typography."

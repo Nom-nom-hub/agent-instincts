@@ -1,0 +1,21 @@
+profile:
+  name: strict
+  version: "0.1.0"
+  description: Safest default. Requires proof, blocks slop, and enforces repo safety at critical priority.
+
+active_instincts:
+  - core/proof-first
+  - core/repo-safety
+
+strictness:
+  default: high
+  overrides:
+    core/repo-safety: critical
+    core/proof-first: critical
+
+behavior:
+  allow_weakening_overrides: false
+  require_reason_for_risky_actions: true
+  require_proof_before_success_claims: true
+  block_slop_by_default: true
+  require_rollback_plan_for_destructive_changes: true
