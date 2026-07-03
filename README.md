@@ -42,6 +42,7 @@ Agent Instincts intentionally avoids code, packages, and runtimes so the standar
 .instincts/           Core instinct definitions (reference implementations)
 schemas/              JSON Schema for instinct files
 docs/                 Explanatory guides and specifications
+docs-site/            Static GitHub Pages website
 examples/             Simulation examples showing instinct firing
 profiles/             Environment-specific strictness profiles
 registry/             Public catalog of available instincts
@@ -109,6 +110,12 @@ Instincts let agents judge.
 Agent Instincts is currently a **draft** YAML standard.
 
 It is ready for documentation-based adoption and experimentation. It does not yet provide runtime enforcement.
+
+## Website
+
+The static website lives in `docs-site/`.
+
+For GitHub Pages, deploy `docs-site/` using the Pages GitHub Actions workflow. GitHub Pages branch publishing supports `/` or `/docs`; this repository keeps `docs/` for specification documentation.
 
 ## Governance and Policies
 

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Instincts — YAML Standard for Behavioral Reflexes</title>
+  <meta name="description" content="Agent Instincts defines a YAML-based standard for behavioral reflexes that sit above agent Skills.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">Agent Instincts</span>
+        <span class="logo-bracket">]</span>
+      </a>
+      <div class="nav-links">
+        <a href="#missing-layer">The Missing Layer</a>
+        <a href="#stack">Stack</a>
+        <a href="#core-instincts">Core</a>
+        <a href="https://github.com/Nom-nom-hub/agent-instincts">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">v0.1.0 — Draft YAML Standard</div>
+        <h1 class="hero-title">Agent Instincts</h1>
+        <p class="hero-subtitle">A YAML standard for behavioral reflexes above agent Skills.</p>
+        <div class="hero-positioning">
+          <span class="positioning-line">Tools let agents act.</span>
+          <span class="positioning-line">Skills let agents perform.</span>
+          <span class="positioning-line accent">Instincts let agents judge.</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="../SPEC.md">Read SPEC.md</a>
+          <a class="btn btn-secondary" href="../adoption/quickstart.md">Adopt in 5 minutes</a>
+          <a class="btn btn-ghost" href="https://github.com/Nom-nom-hub/agent-instincts">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="missing-layer" class="section">
+      <div class="container">
+        <h2 class="section-label">The Missing Layer</h2>
+        <div class="missing-block">
+          <p>Agents can call tools. They can load skills. They can follow workflows.</p>
+          <p>But they still fail at judgment.</p>
+          <p>They claim success before validation.<br>They make risky repo changes without review.<br>They produce polished nonsense.<br>They misunderstand corrections.<br>They ship confidence without proof.</p>
+          <p class="accent-text">Agent Instincts defines the reflex layer that catches those moments.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="section section-alt">
+      <div class="container">
+        <h2 class="section-label">The Stack</h2>
+        <div class="stack">
+          <div class="stack-row">
+            <span class="stack-label">Tools</span>
+            <span class="stack-desc">act</span>
+          </div>
+          <div class="stack-row">
+            <span class="stack-label">Skills</span>
+            <span class="stack-desc">perform</span>
+          </div>
+          <div class="stack-row">
+            <span class="stack-label">Workflows</span>
+            <span class="stack-desc">sequence</span>
+          </div>
+          <div class="stack-row">
+            <span class="stack-label">Policies</span>
+            <span class="stack-desc">constrain</span>
+          </div>
+          <div class="stack-row stack-accent">
+            <span class="stack-label">Instincts</span>
+            <span class="stack-desc">judge</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="core-instincts" class="section">
+      <div class="container">
+        <h2 class="section-label">Core Instincts</h2>
+        <div class="instincts-list">
+          <div class="instinct-item">
+            <div class="instinct-header">
+              <span class="mono">core/proof-first</span>
+              <span class="priority priority-critical">critical</span>
+            </div>
+            <p class="instinct-desc">Blocks claims without evidence.</p>
+          </div>
+          <div class="instinct-item">
+            <div class="instinct-header">
+              <span class="mono">core/anti-slop</span>
+              <span class="priority priority-high">high</span>
+            </div>
+            <p class="instinct-desc">Rejects generic, bloated, low-quality output.</p>
+          </div>
+          <div class="instinct-item">
+            <div class="instinct-header">
+              <span class="mono">core/repo-safety</span>
+              <span class="priority priority-critical">critical</span>
+            </div>
+            <p class="instinct-desc">Interrupts dangerous repository changes.</p>
+          </div>
+          <div class="instinct-item">
+            <div class="instinct-header">
+              <span class="mono">core/product-taste</span>
+              <span class="priority priority-high">high</span>
+            </div>
+            <p class="instinct-desc">Pushes output toward real product quality.</p>
+          </div>
+          <div class="instinct-item">
+            <div class="instinct-header">
+              <span class="mono">core/user-intent</span>
+              <span class="priority priority-critical">critical</span>
+            </div>
+            <p class="instinct-desc">Preserves what the user actually meant.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="example" class="section section-alt">
+      <div class="container">
+        <h2 class="section-label">Example YAML</h2>
+        <div class="code-block">
+          <div class="code-header">
+            <span>.instincts/proof-first.instinct.yaml</span>
+            <button class="copy-btn" data-target="example-code">Copy</button>
+          </div>
+          <pre class="code" id="example-code"><code>namespace: core
+name: proof-first
+id: core/proof-first
+type: agent_instinct
+version: "0.1.0"
+status: stable
+priority: high
+
+watched_events:
+  - before_release
+  - before_claiming_success
+  - before_marketing_claim
+
+default_behavior:
+  - identify the main claim
+  - check whether proof exists
+  - block hype if evidence is missing</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="conformance" class="section">
+      <div class="container">
+        <h2 class="section-label">Conformance</h2>
+        <div class="conformance-block">
+          <p>Agent Instincts includes implementation-neutral conformance fixtures.</p>
+          <p>A runtime is not conformant because it can parse YAML.<br>A runtime is behaviorally conformant only when it evaluates events and matches expected fixture behavior.</p>
+          <p class="accent-text">This repository defines the standard. It does not ship a runtime.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="adoption" class="section section-alt">
+      <div class="container">
+        <h2 class="section-label">Adoption</h2>
+        <div class="adoption-block">
+          <p class="adoption-lead">Smallest useful setup:</p>
+          <div class="adoption-list">
+            <span class="mono">AGENTS.md</span>
+            <span class="mono">standard.yaml</span>
+            <span class="mono">.instincts/proof-first.instinct.yaml</span>
+            <span class="mono">.instincts/repo-safety.instinct.yaml</span>
+            <span class="mono">profiles/strict.profile.yaml</span>
+          </div>
+          <a class="btn btn-secondary" href="../adoption/quickstart.md">Read adoption quickstart</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="release" class="section">
+      <div class="container">
+        <h2 class="section-label">Release Status</h2>
+        <div class="release-grid">
+          <div class="release-item">
+            <span class="release-label">Current release</span>
+            <span class="release-value mono">v0.1.0</span>
+          </div>
+          <div class="release-item">
+            <span class="release-label">Status</span>
+            <span class="release-value">Draft YAML Standard</span>
+          </div>
+          <div class="release-item">
+            <span class="release-label">Runtime</span>
+            <span class="release-value">Not included</span>
+          </div>
+          <div class="release-item">
+            <span class="release-label">CLI</span>
+            <span class="release-value">Not included</span>
+          </div>
+          <div class="release-item">
+            <span class="release-label">Schema validation</span>
+            <span class="release-value">Documented / manual</span>
+          </div>
+          <div class="release-item">
+            <span class="release-label">Conformance fixtures</span>
+            <span class="release-value">Included</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" class="section cta-section">
+      <div class="container">
+        <h2 class="section-label">GitHub</h2>
+        <p class="cta-lead">Read the spec, adopt the standard, or build a runtime.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="../SPEC.md">Read SPEC.md</a>
+          <a class="btn btn-secondary" href="../adoption/quickstart.md">Adopt the Standard</a>
+          <a class="btn btn-ghost" href="https://github.com/Nom-nom-hub/agent-instincts">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-bracket">[</span>
+          <span class="logo-text">Agent Instincts</span>
+          <span class="logo-bracket">]</span>
+          <span class="footer-version">v0.1.0</span>
+        </div>
+        <div class="footer-note">A YAML-based standard for behavioral reflexes above agent Skills.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
