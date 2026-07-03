@@ -113,9 +113,9 @@ It is ready for documentation-based adoption and experimentation. It does not ye
 
 ## Website
 
-The static website lives in `docs-site/`.
+The static website lives in `docs/`.
 
-For GitHub Pages, deploy `docs-site/` using the Pages GitHub Actions workflow. GitHub Pages branch publishing supports `/` or `/docs`; this repository keeps `docs/` for specification documentation.
+For GitHub Pages, deploy `docs/` using the Pages GitHub Actions workflow. GitHub Pages branch publishing supports `/` or `/docs`; this repository keeps `docs/` for both specification documentation and the public website.
 
 ## Governance and Policies
 
