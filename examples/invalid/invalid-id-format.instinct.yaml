@@ -1,0 +1,46 @@
+# Invalid: id does not follow namespace/name format
+# A validator MUST report an error when id does not match namespace/name.
+# Here `id` is missing the namespace prefix.
+
+namespace: core
+name: broken-id
+id: broken
+type: agent_instinct
+version: "0.1.0"
+purpose: ID does not match namespace/name.
+priority: high
+status: stable
+
+trigger_conditions:
+  - user does something
+
+watched_events:
+  - before_release
+
+default_behavior:
+  - behave normally
+
+failure_patterns:
+  - something goes wrong
+
+intervention_rules:
+  - block the bad thing
+
+escalation_rules:
+  - ask the user
+
+confidence_rules:
+  require_high_confidence_for:
+    - making claims
+
+output_contract:
+  required_sections:
+    - summary
+
+examples:
+  - input: "do thing"
+    response: "did thing"
+
+anti_examples:
+  - input: "do bad thing"
+    problem: "bad thing"

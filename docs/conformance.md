@@ -63,3 +63,5 @@ The canonical conformance fixtures live in `conformance/`. Implementations SHOUL
 This repository defines the standard up to Level 1 and documents Levels 2 through 4. It also provides normative conformance fixtures for behavioral validation.
 
 It does **not** provide a runtime, validator, or CLI. Implementations MUST perform their own validation against each level they claim to support.
+
+See `docs/validator-guidance.md` for validator expectations and `examples/invalid/` for documented invalid examples.

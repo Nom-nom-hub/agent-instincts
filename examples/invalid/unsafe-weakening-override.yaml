@@ -1,0 +1,15 @@
+# Invalid: weakening override without explicit opt-in
+# A validator MUST report an error when an override weakens a safety instinct
+# without `weakening_allowed: true` and a written reason.
+
+override:
+  target: core/proof-first
+  namespace: project
+  reason: |
+    We want faster releases.
+
+  changes:
+    priority: medium
+
+  # weakening_allowed is intentionally omitted.
+  # A validator MUST flag this as unsafe weakening.

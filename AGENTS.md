@@ -71,6 +71,9 @@ Agents must read in this order before editing anything:
 | `CHANGELOG.md` | Version history. |
 | `docs/conformance.md` | Conformance levels. |
 | `docs/validation.md` | Validation guidance. |
+| `docs/validator-guidance.md` | Validator expectations and result format. |
+| `examples/instincts/` | Simulation examples showing instinct firing. |
+| `examples/invalid/` | Documented invalid examples showing common validation failures. |
 | `docs/faq.md` | Frequently asked questions. |
 | `GOVERNANCE.md` | Standard governance process. |
 | `CONTRIBUTING.md` | Contribution guidelines. |
@@ -191,6 +194,9 @@ Before reporting any change complete:
 - Registry paths must point to existing files.
 - Docs must mention new fields, events, or concepts introduced in the change.
 - Agents must not claim schema validation passed unless validation was actually performed against the schema.
+- Agents modifying instincts must update conformance fixtures when behavior changes.
+- Agents must not claim runtime compatibility unless conformance fixture behavior is implemented and checked by an actual runtime.
+- Agents must not claim validator support unless validation was actually performed using the guidance in `docs/validator-guidance.md`.
 
 ## Safety Rules
 

@@ -74,6 +74,10 @@ This is the highest level of validation. It requires a runtime or evaluation eng
 - `Registry/profile validation` proves metadata consistency.
 - `Behavioral conformance` proves event handling matches expected instinct behavior.
 
+See `docs/validator-guidance.md` for detailed validator expectations, severity definitions, and result formats.
+
+See `examples/invalid/` for documented invalid examples showing common validation failures.
+
 ## Manual Validation Checklist
 
 Use this checklist when automated tooling is unavailable.

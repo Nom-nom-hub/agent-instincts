@@ -1,0 +1,17 @@
+# Invalid: registry entry with missing path
+# A validator MUST report an error when a registry path does not point to
+# an existing file.
+
+catalog:
+  schema_version: "0.1.0"
+  updated_at: "2026-07-03"
+
+  instincts:
+    - id: core/nonexistent
+      namespace: core
+      name: nonexistent
+      version: "0.1.0"
+      path: .instincts/does-not-exist.instinct.yaml
+      category: validation
+      stability: stable
+      description: This path does not exist.

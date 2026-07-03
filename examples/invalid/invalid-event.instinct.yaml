@@ -1,0 +1,47 @@
+# Invalid: watched_events contains an unknown event
+# A validator MUST report an error for events not in the allowed list.
+# `after_success` is not a valid watched event.
+
+namespace: core
+name: broken-event
+id: core/broken-event
+type: agent_instinct
+version: "0.1.0"
+purpose: Uses an invalid watched event.
+priority: high
+status: stable
+
+trigger_conditions:
+  - user celebrates
+
+watched_events:
+  - after_success
+  - before_release
+
+default_behavior:
+  - behave normally
+
+failure_patterns:
+  - something goes wrong
+
+intervention_rules:
+  - block the bad thing
+
+escalation_rules:
+  - ask the user
+
+confidence_rules:
+  require_high_confidence_for:
+    - making claims without evidence
+
+output_contract:
+  required_sections:
+    - summary
+
+examples:
+  - input: "celebrate"
+    response: "hold on"
+
+anti_examples:
+  - input: "celebrate too early"
+    problem: "premature celebration"

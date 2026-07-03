@@ -78,3 +78,5 @@ standard:
     naming: docs/naming.md
     deprecation: docs/deprecation.md
     compatibility: docs/compatibility.md
+    validator_guidance: docs/validator-guidance.md
+    invalid_examples: examples/invalid/

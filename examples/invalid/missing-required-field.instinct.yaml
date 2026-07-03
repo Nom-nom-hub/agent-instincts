@@ -1,0 +1,43 @@
+# Invalid: missing required field
+# A validator MUST report an error for missing required fields.
+# This example intentionally omits `watched_events`.
+
+namespace: core
+name: broken
+id: core/broken
+type: agent_instinct
+version: "0.1.0"
+purpose: Missing required watched_events.
+priority: high
+status: stable
+
+trigger_conditions:
+  - user does something
+
+default_behavior:
+  - behave normally
+
+failure_patterns:
+  - something goes wrong
+
+intervention_rules:
+  - block the bad thing
+
+escalation_rules:
+  - ask the user
+
+confidence_rules:
+  require_high_confidence_for:
+    - making claims without evidence
+
+output_contract:
+  required_sections:
+    - summary
+
+examples:
+  - input: "do thing"
+    response: "did thing"
+
+anti_examples:
+  - input: "do bad thing"
+    problem: "bad thing"

@@ -280,6 +280,10 @@ Failing a core safety fixture means the implementation SHOULD NOT claim runtime 
 
 This specification defines conformance levels in `docs/conformance.md`.
 
+See `docs/validator-guidance.md` for detailed validator expectations, severity definitions, and result formats.
+
+See `examples/invalid/` for documented invalid examples showing common validation failures.
+
 ## Non-Goals
 
 This specification explicitly does not define:

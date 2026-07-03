@@ -50,10 +50,12 @@ properties:
 
   version:
     type: string
+    minLength: 1
     description: Semantic version of the instinct definition.
 
   purpose:
     type: string
+    minLength: 1
     description: Why this instinct exists and what it protects against.
 
   status:
@@ -77,12 +79,14 @@ properties:
 
   trigger_conditions:
     type: array
+    minItems: 1
     items:
       type: string
     description: High-level situations that should activate this instinct.
 
   watched_events:
     type: array
+    minItems: 1
     items:
       type: string
       enum:
@@ -99,28 +103,32 @@ properties:
         - before_marketing_claim
         - before_public_api_change
         - before_security_change
-    description: Specific lifecycle events this instinct monitors.
+    description: Specific lifecycle events this instinct monitors. Must be a non-empty subset of the allowed events list.
 
   default_behavior:
     type: array
+    minItems: 1
     items:
       type: string
     description: Baseline behavior the agent should adopt when this instinct is active.
 
   failure_patterns:
     type: array
+    minItems: 1
     items:
       type: string
     description: Known failure modes this instinct is designed to prevent.
 
   intervention_rules:
     type: array
+    minItems: 1
     items:
       type: string
     description: Concrete rules that block, alter, or require extra steps for an action.
 
   escalation_rules:
     type: array
+    minItems: 1
     items:
       type: string
     description: Conditions under which the agent must defer to the user rather than decide alone.
@@ -132,6 +140,7 @@ properties:
     properties:
       require_high_confidence_for:
         type: array
+        minItems: 1
         items:
           type: string
         description: Actions or claims that require high confidence before proceeding.
@@ -143,18 +152,25 @@ properties:
     properties:
       required_sections:
         type: array
+        minItems: 1
         items:
           type: string
         description: Sections that must appear in the agent response when this instinct fires.
 
   compatibility:
     type: object
+    required:
+      - instinct_spec_version
+      - minimum_agent_capability
+      - optional_agent_capability
     properties:
       instinct_spec_version:
         type: string
+        minLength: 1
         description: Version of the Agent Instincts specification this file conforms to.
       minimum_agent_capability:
         type: array
+        minItems: 1
         items:
           type: string
         description: Capabilities an agent must support to evaluate this instinct.
@@ -163,13 +179,14 @@ properties:
         items:
           type: string
         description: Capabilities that improve evaluation but are not strictly required.
-    required:
-      - instinct_spec_version
-      - minimum_agent_capability
-      - optional_agent_capability
+        default: []
 
   risk_model:
     type: object
+    required:
+      - default_risk
+      - risk_levels
+      - escalation_threshold
     properties:
       default_risk:
         type: string
@@ -182,6 +199,7 @@ properties:
         description: Default risk level assigned when this instinct fires.
       risk_levels:
         type: array
+        minItems: 1
         items:
           type: string
           enum:
@@ -199,13 +217,10 @@ properties:
           - critical
         default: high
         description: Risk level at which the agent must escalate to the user before proceeding.
-    required:
-      - default_risk
-      - risk_levels
-      - escalation_threshold
 
   examples:
     type: array
+    minItems: 1
     items:
       type: object
       required:
@@ -214,11 +229,14 @@ properties:
       properties:
         input:
           type: string
+          minLength: 1
         response:
           type: string
+          minLength: 1
 
   anti_examples:
     type: array
+    minItems: 1
     items:
       type: object
       required:
@@ -227,11 +245,14 @@ properties:
       properties:
         input:
           type: string
+          minLength: 1
         problem:
           type: string
+          minLength: 1
 
   extends:
     type: array
     items:
       type: string
+      pattern: "^[a-z0-9-]+/[a-z0-9-]+$"
     description: Fully qualified IDs of instincts this custom instinct extends. Built-in instincts must not use extends.
