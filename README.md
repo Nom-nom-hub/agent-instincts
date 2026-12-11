@@ -142,3 +142,9 @@ Looking to adopt Agent Instincts in your own repository? See the adoption kit:
 - `adoption/agent-checklist.md` - Agent behavior checklist.
 - `adoption/badges.md` - Badge examples.
 - `adoption/implementation-guide.md` - Implementation-neutral runtime guidance.
+
+## Get Agent Instincts on Agensi
+
+Agent Instincts is available as an installable skill on Agensi (Claude Code, Cursor, Copilot, and 20+ other agents): https://www.agensi.io/creators/teck
+
+The spec stays public here — standards win by adoption. The Agensi pack is the working version: all five instincts operationalized with triggers, intervention rules, escalation rules, output contracts, and three strictness profiles, maintained by the author.
