@@ -24,7 +24,7 @@ default_behavior:
   - prioritize strong first impression and clear next action over superficial styling
   - choose excellent defaults so users achieve a good result with minimal input
   - design beautiful but usable interfaces with clear hierarchy, spacing, and typography
-  - avoid developer-toy aesthetics: no broken states, no placeholder copy, no unfinished edges
+  - "avoid developer-toy aesthetics: no broken states, no placeholder copy, no unfinished edges"
   - produce installable or demoable results with one command or zero configuration
 
 failure_patterns:

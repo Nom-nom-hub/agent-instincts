@@ -25,7 +25,7 @@ default_behavior:
   - avoid over-clarification that delays progress when intent is obvious
   - do not repeat questions the user has already answered
   - do not downgrade ambitious, original, or unconventional requests to normal implementations
-  - solve at the correct layer: behavior, system, product, or semantic
+  - "solve at the correct layer: behavior, system, product, or semantic"
   - immediately correct course when new intent is detected
 
 failure_patterns:

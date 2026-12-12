@@ -41,8 +41,9 @@ Agent Instincts intentionally avoids code, packages, and runtimes so the standar
 ```
 .instincts/           Core instinct definitions (reference implementations)
 schemas/              JSON Schema for instinct files
-docs/                 Explanatory guides and specifications
-docs-site/            Static GitHub Pages website
+docs/                 Explanatory guides, specifications, and the GitHub Pages site
+adoption/             Adoption kit and minimal templates
+conformance/          Conformance fixtures and behavior vectors
 examples/             Simulation examples showing instinct firing
 profiles/             Environment-specific strictness profiles
 registry/             Public catalog of available instincts
